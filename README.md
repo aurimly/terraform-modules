@@ -18,6 +18,9 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/cloudflare/load-balancer` | Cloudflare load balancers with health monitors, origin pools, and failover/steering wiring. |
 | `modules/cloudflare/ruleset` | Cloudflare zone rulesets: WAF custom rules, rate limiting, transforms, redirects, and origin overrides. |
 | `modules/cloudflare/access` | Cloudflare Zero Trust Access: identity providers, reusable policies, and applications. |
+| `modules/cloudflare/zero-trust-list` | Cloudflare Zero Trust lists (IP, DOMAIN, SERIAL, EMAIL, and more) for Gateway and Access matching. |
+| `modules/cloudflare/zero-trust-gateway-policy` | Cloudflare Zero Trust Gateway (WARP) policies: DNS, HTTP, L4, resolver, and egress rules with wirefilter matching. |
+| `modules/cloudflare/zero-trust-device-posture-rule` | Cloudflare Zero Trust device posture rules: WARP client checks for Gateway device_posture matching. |
 | `modules/cloudflare/origin-ca-certificate` | Cloudflare Origin CA certificates issued from a CSR. |
 | `modules/cloudflare/notifications` | Cloudflare notification policies with webhook destinations and email/PagerDuty mechanisms. |
 | `modules/cloudflare/d1` | Cloudflare D1 databases with jurisdiction, location hint, and read replication. |
