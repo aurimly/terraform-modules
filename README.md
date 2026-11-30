@@ -119,6 +119,9 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/azure/public-ip` | Azure public IP addresses with SKU, allocation, DNS labels, zones, and DDoS protection options. |
 | `modules/azure/network-interface` | Azure network interfaces with IP configurations, DNS servers, and accelerated networking. |
 | `modules/azure/virtual-machine` | Azure virtual machines (Linux and Windows) with OS disks, source images, and SSH/password auth. |
+| `modules/azure/vm-scale-set` | Azure virtual machine scale sets (Linux and Windows) with upgrade modes, spot rules, extensions, and secrets. |
+| `modules/azure/bastion` | Azure Bastion hosts with SKU-gated feature flags, scale units, and Private-Only/Developer modes. |
+| `modules/azure/virtual-network-gateway` | Azure Virtual Network Gateways (VPN S2S/P2S and ExpressRoute) with BGP, SKU matrix validation, and policy groups. |
 | `modules/azure/managed-identity` | Azure user-assigned managed identities with tags, created in the provider's subscription. |
 | `modules/azure/service-bus` | Azure Service Bus namespaces with queues, topics, subscriptions, subscription rules, and per-scope SAS authorization rules. |
 | `modules/azure/sql` | Azure SQL Database servers (`azurerm_mssql_*`) with databases, firewall rules, elastic pools, failover groups, Entra admin, and CMK TDE. |
