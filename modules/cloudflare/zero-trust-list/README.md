@@ -56,20 +56,26 @@ rewired to the new `list_ids` output — treat keys, names, and types as stable.
 ## Example (IP allowlist + domain blocklist)
 
 ```hcl
-lists = {
-  "corp-ips" = {
-    name        = "Corporate egress IPs"
-    type        = "IP"
-    description = "Office and VPN egress ranges"
-    items = [
-      { value = "203.0.113.0/24", description = "Amsterdam office" },
-      { value = "198.51.100.7", description = "VPN gateway" },
-    ]
-  }
-  "blocked-domains" = {
-    name   = "Blocked gambling domains"
-    type   = "DOMAIN"
-    items  = [{ value = "example-gambling.example" }]
+module "lists" {
+  source = "git::ssh://git@github.com/example/terraform-modules.git//modules/cloudflare/zero-trust-list?ref=v2.72.0"
+
+  account_id = var.cloudflare_account_id
+
+  lists = {
+    "corp-ips" = {
+      name        = "Corporate egress IPs"
+      type        = "IP"
+      description = "Office and VPN egress ranges"
+      items = [
+        { value = "203.0.113.0/24", description = "Amsterdam office" },
+        { value = "198.51.100.7", description = "VPN gateway" },
+      ]
+    }
+    "blocked-domains" = {
+      name   = "Blocked gambling domains"
+      type   = "DOMAIN"
+      items  = [{ value = "example-gambling.example" }]
+    }
   }
 }
 ```
