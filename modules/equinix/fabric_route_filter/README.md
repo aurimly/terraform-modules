@@ -56,6 +56,11 @@ This module only declares `required_providers` (`equinix/equinix`, floor
 or `client_id`/`client_secret`) at the consumer's Terragrunt unit and pin the
 exact version at the root.
 
+Note: this module requires Terraform CLI. OpenTofu cannot install the
+`equinix` provider from the registry (signature verification fails), and the
+only workaround — manually installing the provider binary — is unsupported
+and at the consumer's own risk.
+
 ## Update behavior
 
 Verified against the provider source (equinix v5.4.0):
