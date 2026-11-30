@@ -77,6 +77,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/akamai/cps-dv-enrollments` | Akamai CPS Let's Encrypt DV SAN certificate enrollments with contacts, CSR, network/TLS settings, and challenge outputs. |
 | `modules/akamai/cps-dv-validations` | Akamai CPS DV validation acknowledgements for enrollments, with change-management status outputs. |
 | `modules/akamai/cps-third-party-enrollments` | Akamai CPS third-party (customer-managed certificate) enrollments with change management, warning auto-approval, and SAN exclusion. |
+| `modules/akamai/cloudlets` | Akamai Cloudlets policies (legacy and shared) with per-type match rules and optional staging/production activations. |
 | `modules/aws/vpc` | AWS VPCs with DNS settings, tenancy, IPAM IPv4 and generated IPv6 CIDRs. |
 | `modules/aws/subnet` | AWS VPC subnets with IPv4/IPv6 CIDRs, AZ allocation, and public-IP assignment. |
 | `modules/aws/nat` | AWS NAT gateways with optional elastic IPs, public or private connectivity. |
