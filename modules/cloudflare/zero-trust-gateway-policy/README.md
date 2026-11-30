@@ -101,29 +101,35 @@ matching traffic falls through to the next rule in precedence order.
 ## Example (DNS block + HTTP allow with headers)
 
 ```hcl
-policies = {
-  "dns-block-malware" = {
-    name       = "Block security categories"
-    action     = "block"
-    filters    = ["dns"]
-    traffic    = "any(dns.security_category[*] in {68})"
-    rule_settings = {
-      block_page_enabled = true
-      block_reason       = "Blocked by security policy"
-      notification_settings = {
-        enabled = true
-        msg     = "Contact IT if you need this domain"
+module "gateway_policies" {
+  source = "git::ssh://git@github.com/example/terraform-modules.git//modules/cloudflare/zero-trust-gateway-policy?ref=v2.72.0"
+
+  account_id = var.cloudflare_account_id
+
+  policies = {
+    "dns-block-malware" = {
+      name       = "Block security categories"
+      action     = "block"
+      filters    = ["dns"]
+      traffic    = "any(dns.security_category[*] in {68})"
+      rule_settings = {
+        block_page_enabled = true
+        block_reason       = "Blocked by security policy"
+        notification_settings = {
+          enabled = true
+          msg     = "Contact IT if you need this domain"
+        }
       }
     }
-  }
-  "http-add-header" = {
-    name    = "Mark internal apps"
-    action  = "allow"
-    filters = ["http"]
-    traffic = "any(http.request.domains[*] == \"app.example.com\")"
-    rule_settings = {
-      add_headers = {
-        "X-Forwarded-By" = ["gateway"]
+    "http-add-header" = {
+      name    = "Mark internal apps"
+      action  = "allow"
+      filters = ["http"]
+      traffic = "any(http.request.domains[*] == \"app.example.com\")"
+      rule_settings = {
+        add_headers = {
+          "X-Forwarded-By" = ["gateway"]
+        }
       }
     }
   }

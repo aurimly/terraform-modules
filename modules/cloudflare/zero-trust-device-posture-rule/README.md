@@ -80,25 +80,31 @@ old ID keep a dangling posture check reference until rewired to the new
 ## Example (disk encryption + OS version)
 
 ```hcl
-rules = {
-  "disk-encrypted" = {
-    name        = "All disks encrypted"
-    type        = "disk_encryption"
-    description = "Require full-disk encryption on laptops"
-    expiration  = "8h"
-    match       = [{ platform = "mac" }, { platform = "windows" }]
-    input = {
-      require_all = true
-      check_disks = ["/dev/disk1", "C:"]
+module "posture_rules" {
+  source = "git::ssh://git@github.com/example/terraform-modules.git//modules/cloudflare/zero-trust-device-posture-rule?ref=v2.72.0"
+
+  account_id = var.cloudflare_account_id
+
+  rules = {
+    "disk-encrypted" = {
+      name        = "All disks encrypted"
+      type        = "disk_encryption"
+      description = "Require full-disk encryption on laptops"
+      expiration  = "8h"
+      match       = [{ platform = "mac" }, { platform = "windows" }]
+      input = {
+        require_all = true
+        check_disks = ["/dev/disk1", "C:"]
+      }
     }
-  }
-  "os-current" = {
-    name   = "macOS current"
-    type   = "os_version"
-    input = {
-      operating_system = "mac"
-      os               = "^14"
-      operator         = ">="
+    "os-current" = {
+      name  = "macOS current"
+      type  = "os_version"
+      input = {
+        operating_system = "mac"
+        os               = "^14"
+        operator         = ">="
+      }
     }
   }
 }
