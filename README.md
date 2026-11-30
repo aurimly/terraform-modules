@@ -300,6 +300,12 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
+The `equinix/*` modules require Terraform CLI: OpenTofu cannot install the
+`equinix` provider from the registry (signature verification fails, and
+`OPENTOFU_ENFORCE_GPG_VALIDATION=false` does not bypass it), so OpenTofu
+consumers would have to install the provider binary manually — unsupported,
+at their own risk.
+
 ## Support
 
 These modules are open source and free to use. For help architecting or
