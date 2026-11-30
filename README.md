@@ -72,6 +72,8 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/akamai/waf` | Akamai AppSec (KSD): security configurations and policies, hostname match targets, WAF rulesets, rate policies with actions, slow POST, and activations. |
 | `modules/akamai/network-lists` | Akamai network lists (IP/GEO) with entry management and staging/production activations. |
 | `modules/akamai/client-lists` | Akamai client lists (IP, GEO, ASN, and more) with item management and staging/production activations. |
+| `modules/akamai/cp-codes` | Akamai CP codes created under contract, group, and product, reusing an existing code by name. |
+| `modules/akamai/edge-hostnames` | Akamai edge hostnames (Standard/Enhanced TLS, shared cert) with IP behavior, TTL, CPS certificate wiring, and service bindings. |
 | `modules/aws/vpc` | AWS VPCs with DNS settings, tenancy, IPAM IPv4 and generated IPv6 CIDRs. |
 | `modules/aws/subnet` | AWS VPC subnets with IPv4/IPv6 CIDRs, AZ allocation, and public-IP assignment. |
 | `modules/aws/nat` | AWS NAT gateways with optional elastic IPs, public or private connectivity. |
