@@ -31,6 +31,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/cloudflare/snippets` | Cloudflare Snippets with file-based JS content and ordered zone snippet rules. |
 | `modules/cloudflare/waiting-room` | Cloudflare Waiting Rooms with queueing configuration, cookie attributes, and per-room events. |
 | `modules/cloudflare/api-tokens` | Cloudflare API tokens with policies (permission groups, resource scopes), IP conditions, and activation/expiry windows. |
+| `modules/cloudflare/spectrum` | Cloudflare Spectrum applications with direct/DNS/Worker origins, port ranges, edge IP allocation, and TLS/proxy/Argo settings. |
 | `modules/ns1/zone` | NS1 zones: primary, linked, secondary with TSIG, DNSSEC. |
 | `modules/ns1/record` | NS1 DNS records with filter chains, regions, and answers. |
 | `modules/ns1/redirect` | NS1 URL redirects. |
