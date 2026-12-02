@@ -78,6 +78,8 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/akamai/cps-dv-validations` | Akamai CPS DV validation acknowledgements for enrollments, with change-management status outputs. |
 | `modules/akamai/cps-third-party-enrollments` | Akamai CPS third-party (customer-managed certificate) enrollments with change management, warning auto-approval, and SAN exclusion. |
 | `modules/akamai/cloudlets` | Akamai Cloudlets policies (legacy and shared) with per-type match rules and optional staging/production activations. |
+| `modules/akamai/edgeworkers` | Akamai EdgeWorkers (bundle upload and activation) and EdgeKV namespaces and group items. |
+| `modules/akamai/datastream` | Akamai DataStream 2 streams: log-type datasets (CDN, AppSec, AnswerX), delivery config, and one of 14 destination connectors. |
 | `modules/aws/vpc` | AWS VPCs with DNS settings, tenancy, IPAM IPv4 and generated IPv6 CIDRs. |
 | `modules/aws/subnet` | AWS VPC subnets with IPv4/IPv6 CIDRs, AZ allocation, and public-IP assignment. |
 | `modules/aws/nat` | AWS NAT gateways with optional elastic IPs, public or private connectivity. |
@@ -117,6 +119,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/aws/waf` | AWS WAFv2 web ACLs (CLOUDFRONT and REGIONAL scope) with IP sets, rate-based and managed rules, rule groups, and REGIONAL resource associations. |
 | `modules/aws/cloudtrail` | AWS CloudTrail trails: multi-region and organization trails with S3 delivery, KMS encryption, CloudWatch log-group wiring, and event/insight selectors. |
 | `modules/aws/organizations` | AWS Organizations: organization settings, nested organizational units, policies with attachments, and delegated administrators. |
+| `modules/aws/api-gateway-rest` | AWS API Gateway REST APIs (v1): resource trees, methods with integrations, models, validators, Lambda authorizers, stages, API keys, usage plans, and custom domain mappings. |
 | `modules/azure/subscription` | Azure subscriptions via the Alias API: new subscriptions under EA/MCA/MPA billing scopes, or adopting existing subscriptions. |
 | `modules/azure/subscription-iam` | Azure subscription RBAC role assignments for built-in and custom roles, with ABAC conditions. |
 | `modules/azure/resource-group` | Azure resource groups with tags and managed-by metadata, created in the provider's subscription. |

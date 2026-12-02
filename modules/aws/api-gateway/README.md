@@ -145,7 +145,15 @@ api_mappings = {
   may share a name; the key disambiguates.
 - REST API (v1) is a different API generation (resources/methods,
   models, usage plans, API keys, Lambda/REQUEST authorizers) and lives
-  in its own module; this one covers HTTP and WebSocket (v2).
+  in `modules/aws/api-gateway-rest`; this one covers HTTP and WebSocket
+  (v2). A custom domain name object is created exactly once, by one
+  module: the `aws_api_gateway_domain_name` resource there and the
+  `aws_apigatewayv2_domain_name` resource here are two resources over
+  the same AWS-side name — the second create fails. A regional domain
+  created here (v2) can carry both HTTP-API mappings and REST base path
+  mappings (from `aws/api-gateway-rest`); mixing REST and HTTP APIs on
+  one domain requires the v2-created domain object. A v1-created domain
+  cannot take HTTP-API mappings.
 - Integrations through a VPC link expect `connection_id` from a VPC
   link created consumer-side. Service integrations use
   `integration_type = "AWS"` with an `aws-api.*` subtype.
