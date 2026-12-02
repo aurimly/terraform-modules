@@ -30,7 +30,7 @@ output "stage_invoke_urls" {
 
 output "resource_ids" {
   description = "Map of \"api-key.resource-key\" => resource id."
-  value       = { for k, r in aws_api_gateway_resource.resource : k => r.id }
+  value       = local.resource_ids
 }
 
 output "method_ids" {
@@ -81,7 +81,7 @@ output "domain_regional_names" {
 
 output "domain_regional_zone_ids" {
   description = "Map of domain key => regional hosted zone id (Route 53 alias zone id)."
-  value       = { for k, d in aws_api_gateway_domain_name.domain : k => d.regional_hosted_zone_id }
+  value       = { for k, d in aws_api_gateway_domain_name.domain : k => d.regional_zone_id }
 }
 
 output "base_path_mapping_ids" {

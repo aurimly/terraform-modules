@@ -12,7 +12,8 @@ HTTP and WebSocket APIs (v2) are a separate module — see `aws/api-gateway`.
 
 ## Destroy semantics (read before using)
 
-- Removing an api key destroys the API and everything attached to it
+- Removing an `apis` entry destroys the API and everything attached to
+  it
   (resources, methods, integrations, authorizers, stage, deployment,
   usage-plan stage bindings and base path mappings that referenced it).
   Traffic through the execute-api endpoint and any mapped domains stops
@@ -54,10 +55,10 @@ HTTP and WebSocket APIs (v2) are a separate module — see `aws/api-gateway`.
 | `name` | `string` | — | API name. |
 | `description` | `string` | `null` | API description. |
 | `api_key_source` | `string` | `null` | `HEADER` or `AUTHORIZER` (validated) — where API Gateway reads the API key from. |
-| `endpoint_types` | `list(string)` | `null` | `REGIONAL`, `EDGE` or `PRIVATE` (validated); defaults to `REGIONAL` on the AWS side. |
+| `endpoint_types` | `list(string)` | `["REGIONAL"]` | `REGIONAL`, `EDGE` or `PRIVATE` (validated). |
 | `vpc_endpoint_ids` | `list(string)` | `null` | Interface VPC endpoint IDs for `PRIVATE` APIs (validated: only with a `PRIVATE` endpoint type). The API's resource policy (needed to actually call a private API) is consumer-side. |
 | `disable_execute_api_endpoint` | `bool` | `false` | Turn off the default execute-api endpoint (domains only). |
-| `resources` | `map(object)` | `{}` | Resource tree keyed by arbitrary ID; `{path_part ("orders", "{orderId}"), parent_key (same api, null = child of the API root)}`. The root resource (`/`) is implicit — methods attach to it with `resource_key = null`. |
+| `resources` | `map(object)` | `{}` | Resource tree keyed by arbitrary ID, up to 5 nesting levels (deeper chains, dangling parent keys and cycles are rejected); `{path_part ("orders", "{orderId}"), parent_key (same api, null = child of the API root)}`. The root resource (`/`) is implicit — methods attach to it with `resource_key = null`. |
 | `models` | `map(object)` | `{}` | Models keyed by name (the key is the model name); `{content_type, schema (JSON string)}`. |
 | `validators` | `map(object)` | `{}` | Request validators keyed by arbitrary ID; `{name, validate_request_body, validate_request_parameters}`. |
 | `authorizers` | `map(object)` | `{}` | Lambda authorizers keyed by arbitrary ID; see below. |

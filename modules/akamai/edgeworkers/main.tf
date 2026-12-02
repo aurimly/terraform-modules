@@ -54,13 +54,13 @@ resource "akamai_edgekv_group_items" "group_items" {
 
   lifecycle {
     precondition {
-      condition     = contains(keys(var.edgekv_namespaces), each.value.namespace_key)
+      condition     = lookup(var.edgekv_namespaces, each.value.namespace_key, null) != null
       error_message = "edgekv_groups \"${each.key}\": namespace_key \"${each.value.namespace_key}\" must be a key of var.edgekv_namespaces."
     }
 
     precondition {
-      condition     = each.value.network == var.edgekv_namespaces[each.value.namespace_key].network
-      error_message = "edgekv_groups \"${each.key}\": network \"${each.value.network}\" must match the namespace's network (\"${var.edgekv_namespaces[each.value.namespace_key].network}\") — an EdgeKV namespace exists on one network."
+      condition     = lookup(var.edgekv_namespaces, each.value.namespace_key, null) == null || each.value.network == var.edgekv_namespaces[each.value.namespace_key].network
+      error_message = "edgekv_groups \"${each.key}\": network \"${each.value.network}\" must match the namespace's network (\"${lookup(var.edgekv_namespaces, each.value.namespace_key, null) == null ? "(unknown)" : var.edgekv_namespaces[each.value.namespace_key].network}\") — an EdgeKV namespace exists on one network."
     }
   }
 }

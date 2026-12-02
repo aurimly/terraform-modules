@@ -24,18 +24,15 @@ resource "akamai_datastream" "stream" {
   service_ids         = each.value.service_ids
 
   dynamic "delivery_configuration" {
-    for_each = each.value.delivery_configuration != null ? [each.value.delivery_configuration] : []
+    for_each = [each.value.delivery_configuration]
     content {
       format             = delivery_configuration.value.format
       field_delimiter    = delivery_configuration.value.field_delimiter
       upload_file_prefix = delivery_configuration.value.upload_file_prefix
       upload_file_suffix = delivery_configuration.value.upload_file_suffix
 
-      dynamic "frequency" {
-        for_each = delivery_configuration.value.frequency.interval_in_secs != null ? [1] : []
-        content {
-          interval_in_secs = delivery_configuration.value.frequency.interval_in_secs
-        }
+      frequency {
+        interval_in_secs = delivery_configuration.value.frequency.interval_in_secs
       }
     }
   }
@@ -196,6 +193,7 @@ resource "akamai_datastream" "stream" {
       ca_cert               = splunk_connector.value.ca_cert
       client_cert           = splunk_connector.value.client_cert
       client_key            = splunk_connector.value.client_key
+      compress_logs         = splunk_connector.value.compress_logs
       custom_header_name    = splunk_connector.value.custom_header_name
       custom_header_value   = splunk_connector.value.custom_header_value
       tls_hostname          = splunk_connector.value.tls_hostname
@@ -224,6 +222,7 @@ resource "akamai_datastream" "stream" {
       user_name           = trafficpeak_connector.value.user_name
       password            = trafficpeak_connector.value.password
       content_type        = trafficpeak_connector.value.content_type
+      compress_logs       = trafficpeak_connector.value.compress_logs
       custom_header_name  = trafficpeak_connector.value.custom_header_name
       custom_header_value = trafficpeak_connector.value.custom_header_value
     }

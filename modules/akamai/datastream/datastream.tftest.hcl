@@ -74,6 +74,13 @@ run "rejects_bad_log_type" {
         log_type       = "SECURITY"
         properties     = ["prp_12345"]
         dataset_fields = [1]
+        delivery_configuration = {
+          format          = "STRUCTURED"
+          field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
+        }
         destination = {
           type         = "s3"
           display_name = "bad"
@@ -101,6 +108,13 @@ run "rejects_matrix_violation" {
         stream_name     = "bad-stream"
         properties      = ["prp_12345"]
         app_sec_configs = [123]
+        delivery_configuration = {
+          format          = "STRUCTURED"
+          field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
+        }
         destination = {
           type         = "s3"
           display_name = "bad"
@@ -128,6 +142,13 @@ run "rejects_non_cdn_without_contract" {
         stream_name     = "bad-stream"
         log_type        = "APPSEC"
         app_sec_configs = [123]
+        delivery_configuration = {
+          format          = "STRUCTURED"
+          field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
+        }
         destination = {
           type         = "s3"
           display_name = "bad"
@@ -157,6 +178,9 @@ run "rejects_structured_without_delimiter" {
         dataset_fields = [1]
         delivery_configuration = {
           format = "STRUCTURED"
+          frequency = {
+            interval_in_secs = 60
+          }
         }
         destination = {
           type         = "s3"
@@ -188,6 +212,9 @@ run "rejects_json_with_delimiter" {
         delivery_configuration = {
           format          = "JSON"
           field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
         }
         destination = {
           type         = "s3"
@@ -250,6 +277,13 @@ run "rejects_unknown_destination_type" {
         stream_name    = "bad-stream"
         properties     = ["prp_12345"]
         dataset_fields = [1]
+        delivery_configuration = {
+          format          = "STRUCTURED"
+          field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
+        }
         destination = {
           type         = "kafka"
           display_name = "bad"
@@ -270,6 +304,13 @@ run "rejects_connector_mismatch" {
         stream_name    = "bad-stream"
         properties     = ["prp_12345"]
         dataset_fields = [1]
+        delivery_configuration = {
+          format          = "STRUCTURED"
+          field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
+        }
         destination = {
           type         = "https"
           display_name = "bad"
@@ -300,6 +341,9 @@ run "rejects_json_only_connector_with_structured" {
         delivery_configuration = {
           format          = "STRUCTURED"
           field_delimiter = "SPACE"
+          frequency = {
+            interval_in_secs = 60
+          }
         }
         destination = {
           type         = "elasticsearch"

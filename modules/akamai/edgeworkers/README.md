@@ -95,7 +95,9 @@ exact version at the root.
   items destroy before their namespace (the API does not order this —
   a namespace delete waits up to ~20 minutes for empty groups and then
   fails). Empty a group (remove its item set) before removing the
-  namespace.
+  namespace. A typo'd `namespace_key` surfaces as Terraform's
+  invalid-index error on the namespace reference (the precondition
+  below it cannot render first) — the message names the offending key.
 - **Safe destroy**: edgeworkers and EdgeKV namespaces carry
   `lifecycle { prevent_destroy = true }` — destroy (including removing
   a map entry) is refused until you lift the guard. The activation

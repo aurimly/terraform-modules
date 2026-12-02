@@ -13,15 +13,15 @@ variable "streams" {
     properties          = optional(list(string))
     app_sec_configs     = optional(list(number))
     service_ids         = optional(set(number))
-    delivery_configuration = optional(object({
+    delivery_configuration = object({
       format             = string
       field_delimiter    = optional(string)
       upload_file_prefix = optional(string)
       upload_file_suffix = optional(string)
-      frequency = optional(object({
-        interval_in_secs = optional(number)
-      }), {})
-    }))
+      frequency = object({
+        interval_in_secs = optional(number, 30)
+      })
+    })
     destination = object({
       type         = string
       display_name = string
@@ -123,6 +123,7 @@ variable "streams" {
         ca_cert               = optional(string)
         client_cert           = optional(string)
         client_key            = optional(string)
+        compress_logs         = optional(bool)
         custom_header_name    = optional(string)
         custom_header_value   = optional(string)
         tls_hostname          = optional(string)
@@ -141,6 +142,7 @@ variable "streams" {
         user_name           = string
         password            = string
         content_type        = string
+        compress_logs       = optional(bool)
         custom_header_name  = optional(string)
         custom_header_value = optional(string)
       }))
@@ -174,15 +176,12 @@ variable "streams" {
   }
 
   validation {
-    condition = alltrue([for s in var.streams :
-      s.delivery_configuration == null || contains(["STRUCTURED", "JSON"], s.delivery_configuration.format)
-    ])
+    condition     = alltrue([for s in var.streams : contains(["STRUCTURED", "JSON"], s.delivery_configuration.format)])
     error_message = "delivery_configuration.format must be STRUCTURED or JSON (case-sensitive)."
   }
 
   validation {
     condition = alltrue([for s in var.streams :
-      s.delivery_configuration == null ||
       (s.delivery_configuration.format == "STRUCTURED" && s.delivery_configuration.field_delimiter == "SPACE") ||
       (s.delivery_configuration.format == "JSON" && s.delivery_configuration.field_delimiter == null)
     ])
@@ -190,22 +189,20 @@ variable "streams" {
   }
 
   validation {
-    condition = alltrue([for s in var.streams :
-      s.delivery_configuration == null || s.delivery_configuration.frequency.interval_in_secs == null || contains([30, 60], s.delivery_configuration.frequency.interval_in_secs)
-    ])
-    error_message = "delivery_configuration.frequency.interval_in_secs must be 30 or 60 seconds."
+    condition     = alltrue([for s in var.streams : contains([30, 60], s.delivery_configuration.frequency.interval_in_secs)])
+    error_message = "delivery_configuration.frequency.interval_in_secs must be 30 or 60 seconds (defaults to 30)."
   }
 
   validation {
     condition = alltrue([for s in var.streams :
-      s.delivery_configuration == null || s.delivery_configuration.upload_file_prefix == null || length(s.delivery_configuration.upload_file_prefix) <= 200
+      s.delivery_configuration.upload_file_prefix == null || length(s.delivery_configuration.upload_file_prefix) <= 200
     ])
     error_message = "delivery_configuration.upload_file_prefix must be at most 200 characters."
   }
 
   validation {
     condition = alltrue([for s in var.streams :
-      s.delivery_configuration == null || s.delivery_configuration.upload_file_suffix == null || length(s.delivery_configuration.upload_file_suffix) <= 10
+      s.delivery_configuration.upload_file_suffix == null || length(s.delivery_configuration.upload_file_suffix) <= 10
     ])
     error_message = "delivery_configuration.upload_file_suffix must be at most 10 characters."
   }
@@ -225,7 +222,7 @@ variable "streams" {
   validation {
     condition = alltrue([for s in var.streams :
       !contains(["new_relic", "elasticsearch", "trafficpeak", "dynatrace"], s.destination.type) ||
-      (s.delivery_configuration != null && s.delivery_configuration.format == "JSON")
+      s.delivery_configuration.format == "JSON"
     ])
     error_message = "new_relic, elasticsearch, trafficpeak and dynatrace connectors accept JSON format only — set delivery_configuration.format = \"JSON\"."
   }

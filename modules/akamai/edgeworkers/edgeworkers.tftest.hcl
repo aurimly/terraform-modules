@@ -2,7 +2,7 @@ mock_provider "akamai" {
   mock_resource "akamai_edgeworker" {
     defaults = {
       id      = "12345"
-      version = 1
+      version = "1"
     }
   }
   mock_resource "akamai_edgeworkers_activation" {

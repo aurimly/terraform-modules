@@ -4,7 +4,7 @@ variable "apis" {
     name                         = string
     description                  = optional(string)
     api_key_source               = optional(string)
-    endpoint_types               = optional(list(string))
+    endpoint_types               = optional(list(string), ["REGIONAL"])
     vpc_endpoint_ids             = optional(list(string))
     disable_execute_api_endpoint = optional(bool, false)
     resources = optional(map(object({
@@ -301,7 +301,7 @@ variable "base_path_mappings" {
   }
 
   validation {
-    condition     = length(var.base_path_mappings) == length(distinct([for k, m in var.base_path_mappings : "${coalesce(m.domain_key, m.domain_name)}.${m.base_path}"]))
+    condition     = length(var.base_path_mappings) == length(distinct([for k, m in var.base_path_mappings : "${coalesce(m.domain_key, m.domain_name, "<external>")}.${m.base_path}"]))
     error_message = "domain + base_path pairs must be unique across base_path_mappings (two mappings cannot share the same path on one domain)."
   }
 }
