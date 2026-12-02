@@ -45,8 +45,9 @@ stays the repo-wide akamai `>= 12.0.0`.
 
 `{format (STRUCTURED or JSON, required, validated), field_delimiter
 (required with the value SPACE for STRUCTURED, must be absent for JSON
-— validated), frequency {interval_in_secs (required, 30 or 60,
-validated; defaults to 30)}, upload_file_prefix (default ak, at most
+— validated), frequency (required; {interval_in_secs, 30 or 60,
+validated} — omit interval_in_secs for the 30-second default),
+upload_file_prefix (default ak, at most
 200 chars), upload_file_suffix (default ds, at most 10 chars)}`.
 Prefix/suffix apply to file-based connectors only
 (azure, gcs, oracle, s3, s3_compatible — the HTTP-based connectors
@@ -80,6 +81,7 @@ stream.
 provider computes it on the file-based ones); `m_tls` is computed
 everywhere it appears — supply `ca_cert`/`client_cert`/`client_key` and
 read the result, don't set it.
+
 ## Outputs
 
 | Name | Description |
