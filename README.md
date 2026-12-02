@@ -80,6 +80,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/akamai/cloudlets` | Akamai Cloudlets policies (legacy and shared) with per-type match rules and optional staging/production activations. |
 | `modules/akamai/edgeworkers` | Akamai EdgeWorkers (bundle upload and activation) and EdgeKV namespaces and group items. |
 | `modules/akamai/datastream` | Akamai DataStream 2 streams: log-type datasets (CDN, AppSec, AnswerX), delivery config, and one of 14 destination connectors. |
+| `modules/akamai/gtm` | Akamai GTM domains with datacenters, properties, and resources; traffic targets resolve in-module datacenters by key or a raw external ID. |
 | `modules/aws/vpc` | AWS VPCs with DNS settings, tenancy, IPAM IPv4 and generated IPv6 CIDRs. |
 | `modules/aws/subnet` | AWS VPC subnets with IPv4/IPv6 CIDRs, AZ allocation, and public-IP assignment. |
 | `modules/aws/nat` | AWS NAT gateways with optional elastic IPs, public or private connectivity. |
