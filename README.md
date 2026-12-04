@@ -36,6 +36,9 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/ns1/zone` | NS1 zones: primary, linked, secondary with TSIG, DNSSEC. |
 | `modules/ns1/record` | NS1 DNS records with filter chains, regions, and answers. |
 | `modules/ns1/redirect` | NS1 URL redirects. |
+| `modules/ns1/monitor` | NS1 monitoring jobs (`ns1_monitoringjob`) with regions, notification settings, and failure rules. |
+| `modules/ns1/datasource` | NS1 data sources (`nsone_v1`, `nsone_monitoring`, ...) for filter chain data feeds. |
+| `modules/ns1/datafeed` | NS1 data feeds attached to data sources, with monitoring job wiring. |
 | `modules/github/repository` | GitHub repository settings and branch protection. |
 | `modules/github/branch-protection` | GitHub branch protection for existing repositories. |
 | `modules/github/team` | GitHub teams with nested membership and parent-team wiring. |
