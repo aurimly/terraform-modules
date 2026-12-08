@@ -63,6 +63,8 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/equinix/fabric_ip_block` | Equinix Fabric IP blocks (IPv4/IPv6). Fully immutable. Requires provider >= 5.3.0. |
 | `modules/equinix/fabric_asn` | Equinix Fabric public and private ASNs, with the public-ASN ownership signature flow. Requires provider >= 5.4.0. |
 | `modules/equinix/fabric_stream` | Equinix Fabric streams with subscriptions (Splunk, Slack, PagerDuty, Datadog, Teams, ServiceNow, webhook), alert rules and asset attachments. |
+| `modules/equinix/fabric_internet_access_service` | Equinix Fabric Internet Access (EIA) services over IA_VC connections, with BGP/DIRECT/STATIC routing, customer routes from IP blocks and ASN wiring. Billed service. Requires provider >= 5.4.0. |
+| `modules/equinix/fabric_precision_time_service` | Equinix Fabric Precision Time services (NTP/PTP) over existing connections, with package, IPv4 and advanced NTP/PTP configuration. Billed service. |
 | `modules/hetzner/network` | Hetzner Cloud networks with RFC1918 ranges, labels, and vSwitch route exposure. |
 | `modules/hetzner/zone` | Hetzner Cloud DNS zones, primary or secondary, with primary nameservers and TSIG. |
 | `modules/hetzner/zone_record` | Hetzner Cloud DNS records in a zone by name or ID, map-keyed, with TXT quoting helper and identity import. |
