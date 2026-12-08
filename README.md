@@ -52,6 +52,16 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/github/repository-environments` | GitHub deployment environments with reviewers, branch policies, and nested secrets/variables. |
 | `modules/github/webhook` | GitHub repository and organization webhooks with payload configuration. |
 | `modules/github/deploy-key` | GitHub repository deploy keys with read-only flag. |
+| `modules/github/actions-permissions` | GitHub Actions organization and per-repository permissions: allowed actions, enabled repositories, default workflow token permissions, and repository access level. |
+| `modules/github/branch-default` | GitHub default branch per repository with optional branch rename. |
+| `modules/github/codespaces-secrets` | GitHub Codespaces repository and organization secrets with visibility and repository allow-lists. |
+| `modules/github/custom-properties` | GitHub organization custom property definitions and per-repository property values. |
+| `modules/github/dependabot-secrets` | GitHub Dependabot repository and organization secrets with visibility and per-secret repository allow-lists. |
+| `modules/github/organization-settings` | GitHub organization settings: profile, member permissions, and new-repository security defaults. |
+| `modules/github/repository-files` | GitHub repository files committed from Terraform, with commit message and author overrides. |
+| `modules/github/repository-rulesets` | GitHub repository and organization rulesets with conditions, bypass actors, and the full rule set for branch, tag, and push targets. |
+| `modules/github/repository-topics` | GitHub repository topics keyed by repository. |
+| `modules/github/runner-groups` | GitHub Actions runner groups and GitHub-hosted (larger) runners with runner-group back-references. |
 | `modules/equinix/fabric_cloud_router` | Equinix Fabric Cloud Routers (FCR). |
 | `modules/equinix/fabric_connection` | Equinix Fabric connections: port, cloud router, virtual device, service token, and service-provider endpoints. |
 | `modules/equinix/fabric_service_token` | Equinix Fabric service tokens (A-side/Z-side) for inviting remote connections. |
