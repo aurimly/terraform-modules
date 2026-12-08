@@ -58,6 +58,11 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/equinix/fabric_routing_protocol` | Equinix Fabric routing protocols on connections: direct and BGP with BFD, MED and AS-prepend. |
 | `modules/equinix/fabric_route_aggregation` | Equinix Fabric route aggregations with rules and connection attachments. |
 | `modules/equinix/fabric_route_filter` | Equinix Fabric route filter policies with rules and connection attachments (inbound/outbound BGP filtering). |
+| `modules/equinix/fabric_network` | Equinix Fabric networks (EVPLAN, EPLAN, IPWAN, EVPTREE, EPTREE) with scope, location and notifications. |
+| `modules/equinix/fabric_service_profile` | Equinix Fabric service profiles (seller side): access point configs, ports, virtual devices, metros, custom fields. |
+| `modules/equinix/fabric_ip_block` | Equinix Fabric IP blocks (IPv4/IPv6). Fully immutable. Requires provider >= 5.3.0. |
+| `modules/equinix/fabric_asn` | Equinix Fabric public and private ASNs, with the public-ASN ownership signature flow. Requires provider >= 5.4.0. |
+| `modules/equinix/fabric_stream` | Equinix Fabric streams with subscriptions (Splunk, Slack, PagerDuty, Datadog, Teams, ServiceNow, webhook), alert rules and asset attachments. |
 | `modules/hetzner/network` | Hetzner Cloud networks with RFC1918 ranges, labels, and vSwitch route exposure. |
 | `modules/hetzner/zone` | Hetzner Cloud DNS zones, primary or secondary, with primary nameservers and TSIG. |
 | `modules/hetzner/zone_record` | Hetzner Cloud DNS records in a zone by name or ID, map-keyed, with TXT quoting helper and identity import. |
