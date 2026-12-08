@@ -1,5 +1,5 @@
 output "asns" {
-  description = "Map of ASN key => { uuid, id, state, href, number }. `state` stays PENDING for a PUBLIC_ASN until the signed ownership challenge is provided. ASNs cannot be imported."
+  description = "Map of ASN key => { uuid, id, state, href, number }. `state` stays PENDING for a PUBLIC_ASN until the signed ownership challenge is provided. `uuid` is the import ID."
   value = { for k, a in equinix_fabric_asn.asn : k => {
     uuid   = a.uuid
     id     = a.id

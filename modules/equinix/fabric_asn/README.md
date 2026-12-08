@@ -79,9 +79,10 @@ identifiers.
 
 ## Import
 
-- **ASNs cannot be imported.** The provider ships no import override.
-  Brownfield ASNs must be re-created under this module (or managed
-  out-of-band with acknowledged drift).
+- `equinix_fabric_asn` ← `<uuid>`
+- The framework import passes the ID through to `id`; a refresh reads the
+  ASN by uuid. Importing a brownfield ASN does not re-run the ownership
+  challenge (the ASN already exists).
 
 ## Example
 

@@ -53,9 +53,9 @@ replacing a block, and treat keys as stable identifiers.
 
 ## Import
 
-- **IP blocks cannot be imported.** The provider ships no import override.
-  Brownfield blocks must be re-created under this module (or managed
-  out-of-band with acknowledged drift).
+- `equinix_fabric_ip_block` ← `<uuid>`
+- The framework import passes the ID through to `id`; a refresh reads the
+  block by uuid. No parent ID is needed.
 
 ## Example
 

@@ -144,10 +144,14 @@ recreates the corresponding resource — treat keys as stable identifiers.
 
 ## Import
 
-- **None of the four resources can be imported.** The provider ships no
-  import overrides. Brownfield streams, subscriptions, alert rules and
-  attachments must be re-created under this module (or managed out-of-band
-  with acknowledged drift).
+- `equinix_fabric_stream` ← `<uuid>`
+- The child resources (`equinix_fabric_stream_subscription`,
+  `equinix_fabric_stream_alert_rule` and
+  `equinix_fabric_stream_attachment`) expose the framework passthrough
+  importer too, but their refresh needs the parent `stream_id` in state
+  (and, for attachments, `asset_id` and `asset`), which an import by ID does
+  not populate. A plain `terraform import` of a child cannot refresh; manage
+  brownfield children by re-creating them under this module.
 
 ## Example
 
