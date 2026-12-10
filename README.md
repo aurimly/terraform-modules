@@ -103,6 +103,9 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/akamai/edgeworkers` | Akamai EdgeWorkers (bundle upload and activation) and EdgeKV namespaces and group items. |
 | `modules/akamai/datastream` | Akamai DataStream 2 streams: log-type datasets (CDN, AppSec, AnswerX), delivery config, and one of 14 destination connectors. |
 | `modules/akamai/gtm` | Akamai GTM domains with datacenters, properties, and resources; traffic targets resolve in-module datacenters by key or a raw external ID. |
+| `modules/akamai/iam` | Akamai IAM users, roles, groups, API clients, CIDR blocks, IP allowlist, and blocked user properties, with key-based cross-references inside the module. |
+| `modules/akamai/imaging` | Akamai Image & Video Manager policy sets and image/video policies with JSON payloads and optional production activation. |
+| `modules/akamai/api-definitions` | Akamai API Definitions: APIs from Akamai JSON, resource operations, and staging/production activations. |
 | `modules/aws/vpc` | AWS VPCs with DNS settings, tenancy, IPAM IPv4 and generated IPv6 CIDRs. |
 | `modules/aws/subnet` | AWS VPC subnets with IPv4/IPv6 CIDRs, AZ allocation, and public-IP assignment. |
 | `modules/aws/nat` | AWS NAT gateways with optional elastic IPs, public or private connectivity. |
