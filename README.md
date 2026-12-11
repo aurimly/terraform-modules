@@ -108,7 +108,10 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/akamai/api-definitions` | Akamai API Definitions: APIs from Akamai JSON, resource operations, and staging/production activations. |
 | `modules/aws/vpc` | AWS VPCs with DNS settings, tenancy, IPAM IPv4 and generated IPv6 CIDRs. |
 | `modules/aws/subnet` | AWS VPC subnets with IPv4/IPv6 CIDRs, AZ allocation, and public-IP assignment. |
+| `modules/aws/internet-gateway` | AWS Internet Gateways and IPv6 Egress-Only Internet Gateways attached to VPCs. |
 | `modules/aws/nat` | AWS NAT gateways with optional elastic IPs, public or private connectivity. |
+| `modules/aws/route-table` | AWS VPC route tables with standalone routes, subnet/gateway associations, main route table promotions, and VGW route propagations. |
+| `modules/aws/vpc-peering` | AWS VPC peering connections, cross-account/cross-region accepters, and DNS resolution options. |
 | `modules/aws/vpc-endpoints` | AWS VPC endpoints (gateway and interface) with route-table/subnet wiring, endpoint policies, private DNS options, and S3 multi-VPCE support. |
 | `modules/aws/security-group` | AWS security groups with separate ingress and egress rule resources. |
 | `modules/aws/iam-role` | AWS IAM roles with trust policies, managed and inline policies, and optional instance profiles. |
