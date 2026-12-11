@@ -149,6 +149,10 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/aws/cloudtrail` | AWS CloudTrail trails: multi-region and organization trails with S3 delivery, KMS encryption, CloudWatch log-group wiring, and event/insight selectors. |
 | `modules/aws/organizations` | AWS Organizations: organization settings, nested organizational units, policies with attachments, and delegated administrators. |
 | `modules/aws/api-gateway-rest` | AWS API Gateway REST APIs (v1): resource trees, methods with integrations, models, validators, Lambda authorizers, stages, API keys, usage plans, and custom domain mappings. |
+| `modules/aws/msk` | AWS MSK provisioned clusters and serverless clusters: broker configuration versions, broker node groups, client authentication, encryption, logging, and monitoring. |
+| `modules/aws/kinesis` | AWS Kinesis Data Streams with provisioned/on-demand capacity modes, retention, encryption, and registered stream consumers. |
+| `modules/aws/glue` | AWS Glue Data Catalog databases and tables, crawlers with S3/JDBC/DynamoDB/MongoDB/catalog/Delta/Hudi/Iceberg targets, and ETL jobs. |
+| `modules/aws/athena` | AWS Athena workgroups with result/monitoring/encryption configuration, capacity reservations, and named queries. |
 | `modules/azure/subscription` | Azure subscriptions via the Alias API: new subscriptions under EA/MCA/MPA billing scopes, or adopting existing subscriptions. |
 | `modules/azure/subscription-iam` | Azure subscription RBAC role assignments for built-in and custom roles, with ABAC conditions. |
 | `modules/azure/resource-group` | Azure resource groups with tags and managed-by metadata, created in the provider's subscription. |
