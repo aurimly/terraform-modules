@@ -195,6 +195,9 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/azure/route-table` | Azure route tables with user-defined routes as separate route resources (CIDR/service-tag prefixes, next-hop types, BGP propagation control). |
 | `modules/azure/route-table-association` | Azure subnet-to-route-table associations for custom egress routing. |
 | `modules/azure/virtual-network-peering` | Azure virtual network peerings (one direction per entry) with gateway transit, forwarded-traffic, and subnet peering options. |
+| `modules/azure/management-group` | Azure management group hierarchies (up to six levels, one call) with subscription associations. |
+| `modules/azure/role-definition` | Azure custom RBAC role definitions at subscription or management group scope, with permissions and assignable scopes. |
+| `modules/azure/policy` | Azure Policy custom definitions, initiatives, and assignments and exemptions at management group, subscription, or resource group scope. |
 | `modules/gcp/folder` | Google Cloud folders under an organization or parent folder. |
 | `modules/gcp/folder-iam` | Google Cloud folder IAM: members, bindings, policy, and audit configs. |
 | `modules/gcp/project` | Google Cloud projects. |
