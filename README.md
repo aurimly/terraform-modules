@@ -118,6 +118,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/aws/iam-user` | AWS IAM users with group memberships, managed and inline policies, and optional access keys. |
 | `modules/aws/iam-group` | AWS IAM groups with managed and inline policies; membership is managed on the user side. |
 | `modules/aws/ec2-instance` | AWS EC2 instances with AMI via SSM lookup, EBS volumes, and instance profile pass-through. |
+| `modules/aws/launch-template` | AWS EC2 launch templates with block devices, metadata options, IAM instance profile, placement, Spot market options, capacity reservations, and launch tags. |
 | `modules/aws/s3-bucket` | AWS S3 buckets with versioning, SSE, public access block, ownership controls, lifecycle, object lock, replication, and notifications. |
 | `modules/aws/dynamodb` | AWS DynamoDB tables with capacity modes, secondary indexes, streams, TTL, PITR, SSE, and deletion protection. |
 | `modules/aws/sqs` | AWS SQS queues with FIFO support, SSE, dead-letter redrive, and redrive-allow policies. |
@@ -126,6 +127,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/aws/route53-zone` | AWS Route 53 hosted zones: public and private with VPC associations and delegation sets. |
 | `modules/aws/route53-records` | AWS Route 53 record sets across hosted zones with standard and alias records. |
 | `modules/aws/alb` | AWS load balancers (application, network, gateway) with target groups, attachments, listeners, and listener rules. |
+| `modules/aws/autoscaling` | AWS Auto Scaling groups with launch templates or mixed instances, instance refresh, warm pools, lifecycle hooks, scaling policies, and scheduled actions. |
 | `modules/aws/rds` | AWS RDS standalone DB instances and Aurora clusters with member instances, storage, backups, and encryption. |
 | `modules/aws/ecs-cluster` | AWS ECS clusters with container insights, execute-command configuration, and capacity provider strategies. |
 | `modules/aws/ecs-service` | AWS ECS services with task definitions, FARGATE/EC2 launch, networking, load balancer targets, and circuit breakers. |
