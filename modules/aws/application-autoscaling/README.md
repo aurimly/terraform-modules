@@ -50,11 +50,12 @@ target-tracking policies and scheduled actions.
 - Scheduled actions accept `at(...)`, `rate(...)` and `cron(...)`
   expressions. `timezone` applies to `at` and `cron` only —
   `start_time`/`end_time` are RFC 3339 and unaffected.
-- Pair with `aws/ecs-service` carefully: the target changes the service
-  `desired_count`, and that module always sets `desired_count`, so the
-  next apply plans the configured count back and fights the scaler.
-  `aws/ecs-service` does not expose a lifecycle exclusion; do not enable
-  ECS service autoscaling for services managed there until it does.
+- Pair with `aws/ecs-service`: set `desired_count_mode = "external"` on
+  the service so the module seeds `desired_count` at creation and then
+  stops tracking it. With the default `managed` mode the module plans the
+  configured count back on every run and fights the scaler. Switching an
+  existing service moves it to a different resource address — migrate the
+  state first (see the `aws/ecs-service` README).
 
 ## Inputs
 
