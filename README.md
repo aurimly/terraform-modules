@@ -356,6 +356,11 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/snowflake/task` | Snowflake tasks with schedules or DAG wiring via after/finalize, serverless sizing, and config JSON. |
 | `modules/snowflake/stream` | Snowflake streams on tables (append-only, Time Travel anchors, copy_grants) feeding task conditions. |
 | `modules/snowflake/pipe` | Snowflake pipes around COPY statements, with SNS/notification-integration auto-ingest and Snowpipe Streaming support. Provider preview feature. |
+| `modules/snowflake/storage-integration` | Snowflake storage integrations: typed AWS (S3/S3GOV/S3CHINA), Azure and GCS resources with allowed/blocked locations, private-link, and wiring outputs for IAM trust, consent URL and service account. |
+| `modules/snowflake/file-format` | Snowflake file formats: typed CSV, JSON, Parquet, Avro, ORC and XML resources with their full option sets. |
+| `modules/snowflake/stage` | Snowflake internal stages and external S3/Azure/GCS stages with storage-integration auth, named file formats, and directory tables with auto-refresh wiring. |
+| `modules/snowflake/notification-integration` | Snowflake inbound notification integrations: Azure Storage Queue and GCP Pub/Sub for directory-table auto-refresh. Provider preview feature. |
+| `modules/snowflake/external-table` | Snowflake external tables over stages: ordered columns, partition columns, Delta Lake table format with manual refresh. Provider preview feature. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
