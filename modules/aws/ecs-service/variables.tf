@@ -36,8 +36,9 @@ variable "services" {
       })), {})
       tags = optional(map(string), {})
     })
-    desired_count = optional(number, 1)
-    launch_type   = optional(string, "FARGATE")
+    desired_count      = optional(number, 1)
+    desired_count_mode = optional(string, "managed")
+    launch_type        = optional(string, "FARGATE")
     capacity_provider_strategy = optional(list(object({
       capacity_provider = string
       weight            = number
@@ -53,6 +54,33 @@ variable "services" {
       container_name   = string
       container_port   = number
     })), {})
+    service_registries = optional(object({
+      registry_arn   = string
+      container_name = optional(string)
+      container_port = optional(number)
+      port           = optional(number)
+    }))
+    service_connect_configuration = optional(object({
+      enabled   = bool
+      namespace = optional(string)
+      log_configuration = optional(object({
+        log_driver = string
+        options    = optional(map(string), {})
+        secret_options = optional(map(object({
+          name       = string
+          value_from = string
+        })), {})
+      }))
+      services = optional(map(object({
+        port_name             = string
+        discovery_name        = optional(string)
+        ingress_port_override = optional(number)
+        client_alias = object({
+          port     = number
+          dns_name = optional(string)
+        })
+      })), {})
+    }))
     deployment_maximum_percent         = optional(number, 200)
     deployment_minimum_healthy_percent = optional(number, 100)
     deployment_circuit_breaker = optional(object({
@@ -110,10 +138,17 @@ variable "services" {
   }
 
   validation {
-    condition = alltrue([for s in var.services : alltrue([
-      for c in jsondecode(s.task_definition.container_definitions) :
-      try(can(regex("\\S", tostring(c.name))) && can(regex("\\S", tostring(c.image))), false)
-    ])])
+    condition     = alltrue([for s in var.services : can(jsondecode(s.task_definition.container_definitions)[0])])
+    error_message = "task_definition.container_definitions must be a JSON array with at least one container object (a JSON object or scalar is rejected)."
+  }
+
+  validation {
+    condition = alltrue([
+      for s in var.services : alltrue([
+        for container in try([for c in jsondecode(s.task_definition.container_definitions) : c], []) :
+        try(can(regex("\\S", tostring(container.name))) && can(regex("\\S", tostring(container.image))), false)
+      ])
+    ])
     error_message = "task_definition.container_definitions: every container needs non-empty name and image strings (the API rejects unknown or unnamed containers)."
   }
 
@@ -133,10 +168,12 @@ variable "services" {
   }
 
   validation {
-    condition = alltrue([for s in var.services : alltrue([
-      for _, lb in s.load_balancers :
-      anytrue([for c in jsondecode(s.task_definition.container_definitions) : try(c.name == lb.container_name, false)])
-    ])])
+    condition = alltrue([
+      for s in var.services : alltrue([
+        for _, lb in s.load_balancers :
+        anytrue([for container in try([for c in jsondecode(s.task_definition.container_definitions) : c], []) : try(container.name == lb.container_name, false)])
+      ])
+    ])
     error_message = "load_balancers.container_name must reference a container defined in task_definition.container_definitions (the API rejects unknown containers)."
   }
 
@@ -148,5 +185,82 @@ variable "services" {
   validation {
     condition     = alltrue([for s in var.services : s.task_definition.ephemeral_storage == null || (s.task_definition.ephemeral_storage.size_in_gib >= 21 && s.task_definition.ephemeral_storage.size_in_gib <= 200)])
     error_message = "task_definition.ephemeral_storage.size_in_gib must be between 21 and 200 GiB (FARGATE ephemeral storage limits)."
+  }
+
+  validation {
+    condition     = alltrue([for s in var.services : contains(["managed", "external"], s.desired_count_mode)])
+    error_message = "desired_count_mode must be managed (Terraform owns desired_count) or external (an autoscaler owns it; the module seeds it at creation only)."
+  }
+
+  validation {
+    condition     = alltrue([for s in var.services : s.service_registries == null || length(trimspace(s.service_registries.registry_arn)) > 0])
+    error_message = "service_registries.registry_arn must not be blank (it is the Cloud Map service ARN)."
+  }
+
+  validation {
+    condition     = alltrue([for s in var.services : s.service_registries == null || (s.service_registries.container_name == null) == (s.service_registries.container_port == null)])
+    error_message = "service_registries.container_name and container_port must be set together (both or neither)."
+  }
+
+  validation {
+    condition     = alltrue([for s in var.services : s.service_registries == null || s.service_registries.container_name == null || s.service_registries.port == null])
+    error_message = "service_registries: use either the container_name/container_port pair or port, not both (the ECS API rejects the combination; awsvpc + SRV may use port alone, bridge/host require the pair)."
+  }
+
+  validation {
+    condition     = alltrue([for s in var.services : s.service_registries == null || !contains(["bridge", "host"], s.task_definition.network_mode) || (s.service_registries.container_name != null && s.service_registries.container_port != null)])
+    error_message = "service_registries: bridge/host task definitions require the container_name and container_port pair (the ECS API rejects a registry without it)."
+  }
+
+  validation {
+    condition     = alltrue([for s in var.services : s.service_registries == null || !contains(["bridge", "host"], s.task_definition.network_mode) || s.service_registries.port == null])
+    error_message = "service_registries.port is only for awsvpc + SRV records; bridge/host services register with container_name and container_port."
+  }
+
+  validation {
+    condition = alltrue([for s in var.services : s.service_registries == null || (
+      (s.service_registries.container_port == null || (s.service_registries.container_port >= 1 && s.service_registries.container_port <= 65535)) &&
+      (s.service_registries.port == null || (s.service_registries.port >= 1 && s.service_registries.port <= 65535))
+    )])
+    error_message = "service_registries ports must be between 1 and 65535."
+  }
+
+  validation {
+    condition = alltrue([for s in var.services : s.service_connect_configuration == null || s.service_connect_configuration.enabled || (
+      length(s.service_connect_configuration.services) == 0 &&
+      s.service_connect_configuration.log_configuration == null &&
+      s.service_connect_configuration.namespace == null
+    )])
+    error_message = "service_connect_configuration: with enabled = false, services, log_configuration and namespace must be omitted (the API takes only the enabled flag)."
+  }
+
+  validation {
+    condition = alltrue([for s in var.services : s.service_connect_configuration == null || alltrue([
+      for svc in s.service_connect_configuration.services :
+      (svc.ingress_port_override == null || (svc.ingress_port_override >= 1 && svc.ingress_port_override <= 65535 && floor(svc.ingress_port_override) == svc.ingress_port_override)) &&
+      (svc.client_alias.port >= 1 && svc.client_alias.port <= 65535 && floor(svc.client_alias.port) == svc.client_alias.port)
+    ])])
+    error_message = "service_connect_configuration: client_alias.port and ingress_port_override must be integers between 1 and 65535."
+  }
+
+  validation {
+    condition = alltrue([
+      for s in var.services : s.service_connect_configuration == null || alltrue([
+        for svc in s.service_connect_configuration.services :
+        anytrue([
+          for container in try([for c in jsondecode(s.task_definition.container_definitions) : c], []) :
+          anytrue([for pm in try(container.portMappings, []) : try(pm.name == svc.port_name, false)])
+        ])
+      ])
+    ])
+    error_message = "service_connect_configuration: every services.port_name must match the name of a portMappings entry in task_definition.container_definitions (Service Connect needs a named container port)."
+  }
+
+  validation {
+    condition = alltrue([for s in var.services : s.service_connect_configuration == null || s.service_connect_configuration.log_configuration == null || alltrue([
+      for _, secret in s.service_connect_configuration.log_configuration.secret_options :
+      length(trimspace(secret.name)) > 0 && length(trimspace(secret.value_from)) > 0
+    ])])
+    error_message = "service_connect_configuration.log_configuration.secret_options entries need non-empty name and value_from."
   }
 }

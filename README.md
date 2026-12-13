@@ -130,8 +130,10 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/aws/autoscaling` | AWS Auto Scaling groups with launch templates or mixed instances, instance refresh, warm pools, lifecycle hooks, scaling policies, and scheduled actions. |
 | `modules/aws/rds` | AWS RDS standalone DB instances and Aurora clusters with member instances, storage, backups, and encryption. |
 | `modules/aws/ecs-capacity-provider` | AWS ECS capacity providers backed by Auto Scaling groups, with managed scaling, draining, and termination protection. |
+| `modules/aws/cloud-map` | AWS Cloud Map namespaces (private DNS, public DNS, HTTP) and services with DNS record configuration. |
 | `modules/aws/ecs-cluster` | AWS ECS clusters with container insights, execute-command configuration, and capacity provider strategies. |
-| `modules/aws/ecs-service` | AWS ECS services with task definitions, FARGATE/EC2 launch, networking, load balancer targets, and circuit breakers. |
+| `modules/aws/ecs-task-definition` | Standalone AWS ECS task definitions for scheduled, batch, and on-demand tasks, with Docker, EFS, FSx, and S3 Files volumes. |
+| `modules/aws/ecs-service` | AWS ECS services with task definitions, FARGATE/EC2 launch, networking, load balancer targets, Service Connect, Cloud Map registries, and circuit breakers. |
 | `modules/aws/application-autoscaling` | AWS Application Auto Scaling targets with step and target-tracking policies and scheduled actions. |
 | `modules/aws/ecr` | AWS ECR private repositories with tag mutability, scan-on-push, KMS/AES256 encryption, lifecycle and repository policies. |
 | `modules/aws/ecr-pull-through-cache` | AWS ECR pull-through cache rules for upstream container registries (Docker Hub, ECR, Quay, Kubernetes, GitHub/GitLab/Azure/Chainguard). |
@@ -153,6 +155,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/aws/cloudtrail` | AWS CloudTrail trails: multi-region and organization trails with S3 delivery, KMS encryption, CloudWatch log-group wiring, and event/insight selectors. |
 | `modules/aws/organizations` | AWS Organizations: organization settings, nested organizational units, policies with attachments, and delegated administrators. |
 | `modules/aws/api-gateway-rest` | AWS API Gateway REST APIs (v1): resource trees, methods with integrations, models, validators, Lambda authorizers, stages, API keys, usage plans, and custom domain mappings. |
+| `modules/aws/api-gateway-vpc-link` | API Gateway VPC links for REST (v1) and HTTP (v2) private integrations. |
 | `modules/aws/msk` | AWS MSK provisioned clusters and serverless clusters: broker configuration versions, broker node groups, client authentication, encryption, logging, and monitoring. |
 | `modules/aws/kinesis` | AWS Kinesis Data Streams with provisioned/on-demand capacity modes, retention, encryption, and registered stream consumers. |
 | `modules/aws/glue` | AWS Glue Data Catalog databases and tables, crawlers with S3/JDBC/DynamoDB/MongoDB/catalog/Delta/Hudi/Iceberg targets, and ETL jobs. |
