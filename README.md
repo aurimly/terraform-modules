@@ -361,6 +361,11 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/snowflake/stage` | Snowflake internal stages and external S3/Azure/GCS stages with storage-integration auth, named file formats, and directory tables with auto-refresh wiring. |
 | `modules/snowflake/notification-integration` | Snowflake inbound notification integrations: Azure Storage Queue and GCP Pub/Sub for directory-table auto-refresh. Provider preview feature. |
 | `modules/snowflake/external-table` | Snowflake external tables over stages: ordered columns, partition columns, Delta Lake table format with manual refresh. Provider preview feature. |
+| `modules/databricks/metastore` | Databricks Unity Catalog metastores with workspace assignments and one default storage credential per metastore (AWS, Azure, GCP). |
+| `modules/databricks/catalog` | Databricks Unity Catalog catalogs with nested schemas, isolation mode, predictive optimization, ownership, and properties. |
+| `modules/databricks/grants` | Authoritative Databricks Unity Catalog grants for metastore, catalog, schema, table, volume, external location, storage credential, share, recipient, function and model securables. |
+| `modules/databricks/sql-warehouse` | Databricks SQL warehouses: cluster sizes, scaling bounds, serverless/Photon, REALTIME rules, channels and tags. |
+| `modules/databricks/cluster` | Databricks clusters with fixed or autoscaling workers, node/pool/policy selection, Unity Catalog security modes, init scripts and Spark configuration. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
