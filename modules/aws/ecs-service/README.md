@@ -118,10 +118,12 @@ services = {
   default path and the API forbids specifying it there.
 - Execute-command pairs with `aws/ecs-cluster`
   `execute_command_configuration` plus task-role SSM permissions.
-- Autoscaling is out of scope (`aws_appautoscaling_target/policy`
-  consumer-side): an external Application Auto Scaling target will
-  change `desired_count` and the diff shows drift — either ignore the
-  `desired_count` diff or manage scaling in the same state.
+- Autoscaling: an `aws/application-autoscaling` target on
+  `ecs:service:DesiredCount` changes the service count, but this module
+  always sets `desired_count`, so the next apply plans the configured
+  value back and fights the scaler. The module does not expose a
+  lifecycle exclusion; do not enable ECS service autoscaling for these
+  services until it does.
 - Service connect, Cloud Map registries, placement
   constraints/strategies and `scheduling_strategy = "DAEMON"` are out of
   scope; add consumer-side or on request.
