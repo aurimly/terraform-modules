@@ -13,7 +13,7 @@ resource "cloudflare_ruleset" "ruleset" {
   zone_id     = var.zone_id
   name        = each.value.name
   phase       = each.value.phase
-  kind        = "custom"
+  kind        = each.value.kind
   description = each.value.description
   rules       = each.value.rules
 }

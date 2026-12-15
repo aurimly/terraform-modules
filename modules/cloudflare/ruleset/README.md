@@ -1,10 +1,13 @@
 # cloudflare/ruleset
 
-Map-keyed module for zone-level Cloudflare custom rulesets: WAF custom
-rules, rate limits, request/response transforms, redirects, and origin
-overrides. Kinds are hardcoded to `custom` — managed, zone, and root
-rulesets are Cloudflare-managed or out of scope; only `zone_id` (no
-account-level rulesets).
+Map-keyed module for zone-level Cloudflare rulesets: WAF custom rules,
+rate limits, request/response transforms, redirects, and origin
+overrides. Each ruleset defaults to `kind = "zone"`, the kind Cloudflare
+requires for zone-level phase entry-point rulesets; set
+`kind = "custom"` for custom rulesets (WAF only — executed from a phase
+entry point; not supported for redirects or transforms). Managed and
+root rulesets are Cloudflare-managed or out of scope, and only `zone_id`
+(no account-level rulesets) is accepted.
 
 Researched against provider 5.24.0; the `required_providers` floor stays
 the repo-wide `>= 5.0.0`. The provider's full `action_parameters` surface
@@ -24,6 +27,7 @@ ruleset, as always.
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
+| `kind` | `string` | `"zone"` | Ruleset kind: `zone` (zone-level phase entry point, default) or `custom` (custom ruleset, WAF only). Managed/root are rejected by variable validation. |
 | `phase` | `string` | — | Ruleset phase, e.g. `http_request_firewall_custom`, `http_ratelimit`, `http_request_transform`, `http_request_redirect`, `http_request_origin`, `http_request_late_transform`, `http_response_headers_transform`. |
 | `name` | `string` | — | Ruleset name. Renaming is an in-place update. |
 | `description` | `string` | `null` | — |
@@ -47,7 +51,7 @@ ruleset, as always.
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
-| `characteristics` | `list(string)` | — | Counting dimensions, e.g. `["cf.cname.id", "ip.src"]`. |
+| `characteristics` | `list(string)` | — | Counting dimensions, e.g. `["cf.colo.id", "ip.src"]`. `cf.colo.id` is mandatory. |
 | `period` | `number` | — | Window in seconds. |
 | `requests_per_period` | `number` | `null` | Threshold. |
 | `mitigation_timeout` | `number` | `null` | Seconds the action stays engaged. |
@@ -91,11 +95,18 @@ deliberately not typed here.
 
 ## Notes
 
-- **One ruleset per phase.** Cloudflare allows a single custom ruleset in
-  each phase entrypoint; two map entries must not share a `phase` (the
-  API rejects it at create).
-- `kind` is always `custom`. To manage a phase's Cloudflare-managed
-  ruleset or account-level rulesets, use the raw resource.
+- **One ruleset per phase.** Cloudflare allows a single zone-level
+  entry-point ruleset in each phase; two map entries with `kind = "zone"`
+  must not share a `phase` (the API rejects it at create).
+- `kind` defaults to `"zone"` (zone-level phase entry point). Set
+  `kind = "custom"` to manage a custom ruleset (WAF only — one not
+  deployed as a phase entry point). On upgrade from v2.92.0 the default
+  changed from `custom` to `zone`; existing custom rulesets must set
+  `kind = "custom"` explicitly before upgrading, because the provider
+  marks `kind` as requiring replacement (`RequiresReplace`). Variable
+  validation accepts only `zone` and `custom`; to manage a phase's
+  Cloudflare-managed ruleset or account-level rulesets, use the raw
+  resource.
 - The curated `action_parameters` subset targets the supported actions;
   fields exclusive to the excluded actions (cache, compression) won't be
   accepted. This is a scope cut, not an omission — the full union is
@@ -133,19 +144,6 @@ rulesets = {
         }
       },
       {
-        action      = "execute"
-        expression  = "cf.threat_score gt 50"
-        description = "example managed-rules execution with overrides"
-        action_parameters = {
-          id = "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
-          overrides = {
-            rules = [
-              { id = "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7", action = "managed_challenge" },
-            ]
-          }
-        }
-      },
-      {
         action      = "block"
         expression  = "(not starts_with(http.request.uri.path, \"/healthz\"))"
         description = "example plain block with a custom response"
@@ -159,7 +157,27 @@ rulesets = {
       },
     ]
   }
+  "waf-managed" = {
+    phase = "http_request_firewall_managed"
+    name  = "example-waf-managed"
+    rules = [
+      {
+        action      = "execute"
+        expression  = "cf.threat_score gt 50"
+        description = "example managed-rules execution with overrides"
+        action_parameters = {
+          id = "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+          overrides = {
+            rules = [
+              { id = "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7", action = "managed_challenge" },
+            ]
+          }
+        }
+      },
+    ]
+  }
   "rate-limit" = {
+    kind  = "zone"
     phase = "http_ratelimit"
     name  = "example-rate-limit"
     rules = [
@@ -167,16 +185,16 @@ rulesets = {
         action     = "block"
         expression = "starts_with(http.request.uri.path, \"/api/\")"
         ratelimit = {
-          characteristics     = ["ip.src"]
+          characteristics     = ["cf.colo.id", "ip.src"]
           period              = 60
           requests_per_period = 30
         }
       },
     ]
   }
-  "request-transform" = {
+  "url-rewrite" = {
     phase = "http_request_transform"
-    name  = "example-request-transform"
+    name  = "example-url-rewrite"
     rules = [
       {
         action     = "rewrite"
@@ -190,6 +208,12 @@ rulesets = {
           }
         }
       },
+    ]
+  }
+  "header-rewrite" = {
+    phase = "http_request_late_transform"
+    name  = "example-header-rewrite"
+    rules = [
       {
         action     = "rewrite"
         expression = "true"
