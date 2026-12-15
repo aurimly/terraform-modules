@@ -4,8 +4,9 @@ variable "zone_id" {
 }
 
 variable "rulesets" {
-  description = "Map of zone-level custom rulesets keyed by an arbitrary unique identifier. One ruleset per phase (Cloudflare allows a single custom ruleset per phase entrypoint). Rules is an ordered list — evaluation order matters."
+  description = "Map of zone-level rulesets keyed by an arbitrary unique identifier. One ruleset per phase (Cloudflare allows a single zone-level entry-point ruleset per phase). `kind` defaults to `zone` (phase entry point); `custom` is for custom rulesets. Rules is an ordered list — evaluation order matters."
   type = map(object({
+    kind        = optional(string, "zone")
     phase       = string
     name        = string
     description = optional(string)
@@ -99,4 +100,9 @@ variable "rulesets" {
       }))
     })))
   }))
+
+  validation {
+    condition     = alltrue([for r in var.rulesets : contains(["zone", "custom"], r.kind)])
+    error_message = "Each ruleset kind must be \"zone\" (zone-level phase entry point) or \"custom\" (custom ruleset)."
+  }
 }
