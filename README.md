@@ -367,6 +367,10 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/databricks/grants` | Authoritative Databricks Unity Catalog grants for metastore, catalog, schema, table, volume, external location, storage credential, share, recipient, function and model securables. |
 | `modules/databricks/sql-warehouse` | Databricks SQL warehouses: cluster sizes, scaling bounds, serverless/Photon, REALTIME rules, channels and tags. |
 | `modules/databricks/cluster` | Databricks clusters with fixed or autoscaling workers, node/pool/policy selection, Unity Catalog security modes, init scripts and Spark configuration. |
+| `modules/databricks/storage-credential` | Databricks Unity Catalog storage credentials for AWS IAM roles, Azure managed identities, and Databricks-managed GCP service accounts. |
+| `modules/databricks/external-location` | Databricks Unity Catalog external locations with storage credential wiring, SSE encryption details, and managed file-events queues. |
+| `modules/databricks/volume` | Databricks Unity Catalog managed and external volumes inside catalogs and schemas. |
+| `modules/databricks/connection` | Databricks Lakehouse Federation connections (metastore- or schema-level) with sensitive options and write-only credential options. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
