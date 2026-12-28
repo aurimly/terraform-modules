@@ -373,6 +373,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/databricks/connection` | Databricks Lakehouse Federation connections (metastore- or schema-level) with sensitive options and write-only credential options. |
 | `modules/databricks/user` | Account-level Databricks users (`databricks_user`) for module-created identities on conventional account hosts only, with explicit active state and deactivation-on-delete; no import/adoption. |
 | `modules/databricks/service-principal` | Account-level Databricks service principals (`databricks_service_principal`) for module-created identities on conventional account hosts only, with display name/application ID, explicit active state and deactivation-on-delete; no import/adoption. |
+| `modules/databricks/group` | Account-level Databricks groups (`databricks_group`) for module-created groups on conventional account hosts only; membership out of scope; no import/adoption. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
