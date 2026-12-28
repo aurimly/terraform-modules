@@ -371,6 +371,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/databricks/external-location` | Databricks Unity Catalog external locations with storage credential wiring, SSE encryption details, and managed file-events queues. |
 | `modules/databricks/volume` | Databricks Unity Catalog managed and external volumes inside catalogs and schemas. |
 | `modules/databricks/connection` | Databricks Lakehouse Federation connections (metastore- or schema-level) with sensitive options and write-only credential options. |
+| `modules/databricks/user` | Account-level Databricks users (`databricks_user`) for module-created identities on conventional account hosts only, with explicit active state and deactivation-on-delete; no import/adoption. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
