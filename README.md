@@ -374,6 +374,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/databricks/user` | Account-level Databricks users (`databricks_user`) for module-created identities on conventional account hosts only, with explicit active state and deactivation-on-delete; no import/adoption. |
 | `modules/databricks/service-principal` | Account-level Databricks service principals (`databricks_service_principal`) for module-created identities on conventional account hosts only, with display name/application ID, explicit active state and deactivation-on-delete; no import/adoption. |
 | `modules/databricks/group` | Account-level Databricks groups (`databricks_group`) for module-created groups on conventional account hosts only; membership out of scope; no import/adoption. |
+| `modules/databricks/permissions` | Authoritative Databricks workspace object ACLs for jobs, clusters and SQL warehouses with canonical bare IDs and explicit job/warehouse owners. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
