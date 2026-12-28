@@ -376,6 +376,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/databricks/group` | Account-level Databricks groups (`databricks_group`) for module-created groups on conventional account hosts only; membership out of scope; no import/adoption. |
 | `modules/databricks/permissions` | Authoritative Databricks workspace object ACLs for jobs, clusters and SQL warehouses with canonical bare IDs and explicit job/warehouse owners. |
 | `modules/databricks/secret-scope` | Databricks-backed secret scopes with per-principal ACLs and write-only, module-owned secret keys (no key adoption). |
+| `modules/databricks/job` | Databricks jobs (`databricks_job`) with existing-cluster notebook/Python tasks, schedules, run_as, 1–100 tasks and up to 25 tags; module-created jobs only. |
 
 All modules are map-keyed. Pin with `?ref=vX.Y.Z` at the consumer side.
 
