@@ -368,6 +368,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/snowflake/authentication-policy` | Snowflake authentication policies (methods, MFA/PAT/workload-identity policies) with account and per-user attachments. |
 | `modules/snowflake/password-policy` | Snowflake password policies with numeric bounds and account/per-user attachments (preview resources). |
 | `modules/snowflake/session-policy` | Snowflake session policies with idle timeouts, allowed/blocked secondary roles, and account/per-user attachments. |
+| `modules/snowflake/masking-policy` | Snowflake masking policies with ordered argument signatures and body/return type. |
 | `modules/databricks/metastore` | Databricks Unity Catalog metastores with workspace assignments and one default storage credential per metastore (AWS, Azure, GCP). |
 | `modules/databricks/catalog` | Databricks Unity Catalog catalogs with nested schemas, isolation mode, predictive optimization, ownership, and properties. |
 | `modules/databricks/grants` | Authoritative Databricks Unity Catalog grants for metastore, catalog, schema, table, volume, external location, storage credential, share, recipient, function and model securables. |
