@@ -364,6 +364,7 @@ Reusable OpenTofu/Terraform modules maintained and offered by [xtralinux.com](ht
 | `modules/snowflake/external-table` | Snowflake external tables over stages: ordered columns, partition columns, Delta Lake table format with manual refresh. Provider preview feature. |
 | `modules/snowflake/network-rule` | Snowflake network rules with identifier type/mode compatibility validation (IP/CIDR, PrivateLink/PSC, host:port, compute pool) and comment. |
 | `modules/snowflake/network-policy` | Snowflake network policies with allowed/blocked IPv4 lists and network rule lists. Policy attachments are out of scope. |
+| `modules/snowflake/security-integration` | Snowflake security integrations: SAML2, SCIM, OAuth custom/partner, and external OAuth, with typed blocks and cross-field validations. |
 | `modules/databricks/metastore` | Databricks Unity Catalog metastores with workspace assignments and one default storage credential per metastore (AWS, Azure, GCP). |
 | `modules/databricks/catalog` | Databricks Unity Catalog catalogs with nested schemas, isolation mode, predictive optimization, ownership, and properties. |
 | `modules/databricks/grants` | Authoritative Databricks Unity Catalog grants for metastore, catalog, schema, table, volume, external location, storage credential, share, recipient, function and model securables. |
